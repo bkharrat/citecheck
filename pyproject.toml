@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "citecheck"
+version = "0.1.0"
+description = "Verify legal citations and quotations in briefs, memos, and LLM output against open case law."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["eyecite>=2.6", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+citecheck = "citecheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
